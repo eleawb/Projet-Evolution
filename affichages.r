@@ -134,3 +134,57 @@ affichage_plot_2 <- function(data_evo_1, data_evo_2,n_final_1, n_final_2) {
   
   print(p)
 }
+
+histo_couleurs_pop <- function(resultats) {
+  
+  pop1 <- fun_representation_pop(
+    fun_freq_geno(resultats$tmp_pop1),
+    resultats$n_pop_1
+  )
+  
+  pop2 <- fun_representation_pop(
+    fun_freq_geno(resultats$tmp_pop2),
+    resultats$n_pop_2
+  )
+  
+  donnees <- rbind(pop1, pop2)
+  
+  couleurs <- c("red3", "salmon",
+                "purple3", "plum",
+                "blue3", "skyblue")
+  
+  # Initialisation du graphique
+  bp <- barplot(
+    donnees,
+    beside = TRUE,
+    names.arg = c("AA", "Aa", "aa"),
+    col = NA,
+    border = NA,
+    main = "Répartition des génotypes",
+    xlab = "Génotypes",
+    ylab = "Effectifs",
+    ylim = c(0, max(donnees) * 1.2)
+  )
+  
+  # Grille en arrière-plan
+  grid(nx = NA, ny = NULL, col = "gray80", lty = 2)
+  
+  # Dessin des barres devant la grille
+  barplot(
+    donnees,
+    beside = TRUE,
+    col = couleurs,
+    add = TRUE,
+    axes = FALSE,
+    axisnames = FALSE
+  )
+  
+  # Textes au-dessus des barres
+  text(
+    x = bp,
+    y = donnees,
+    labels = rep(c("Pop 1", "Pop 2"), 3),
+    pos = 3,
+    cex = 0.8
+  )
+}

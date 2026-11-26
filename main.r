@@ -1,4 +1,4 @@
-# On nettoie l'environnement (le global, la console et les graphiques)
+# On nettoie l'enviroment (le global, la console et les graphiques)
 rm(list = ls())
 cat("\014")
 graphics.off()
@@ -13,17 +13,17 @@ source("config.r")
 source("fonctions.r")
 source("affichages.r")
 
-#fonction globale responsable de la simulation
-main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive){
-  #on affiche les premières générations des pops qui viennent de config.r
+# Function globale responsable de la simulation
+main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive,videos){
+  # On affiche les premières générations des pop qui viennet de config.R
   affichage_cons_1(pop1,n_pop_1,1,1)
   tmp_pop1 <- pop1
   affichage_cons_1(pop2,n_pop_2,2,1)
   tmp_pop2 <- pop2
   
   
-  #ici on évite un dataframe et rbind car c lent et on met une matrice qu'on convertira pour graphique
-  # On crée 2 matrix pour les deux pops et on remplit la première ligne par nos deux pops
+  # Ici on evite un dataframe et rbind car c lent et on met une matrice qu'on convertira pour graphique
+  # On crée deux matrix pour les deux pop et on remplit la première ligne par nos deux pop
   data_evo_1 <- matrix(
     0,
     nrow = nb_gen_sim + 1,
@@ -41,7 +41,7 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive){
   data_evo_2[1,] <- pop2
   
   for(x in 1:nb_gen_sim){
-    # On stocke la gen x
+    # On stock la gen x
     old_pop1 <- tmp_pop1
     old_pop2 <- tmp_pop2
     
@@ -73,20 +73,40 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive){
       tmp_pop1 <- derive(tmp_pop1,n_pop_1)
       tmp_pop2 <- derive(tmp_pop2,n_pop_2)
     }
-    #On stocke les résultats dans les matrices respectives
+    #On stock les résultats dans les matrices respectives
     data_evo_1[x+1,] <- tmp_pop1
     data_evo_2[x+1,] <- tmp_pop2
     
-    #et on affiche dans la console
+    # Et on affiche dans la console
     affichage_cons_1(tmp_pop1, n_pop_1, 1,x+1)
     affichage_cons_1(tmp_pop2, n_pop_2, 2,x+1)
     
+    # Enregistrement video
+    if (videos){
+      png(
+        filename = sprintf("Images/generation_%03d.png", x),
+        width = 1200,
+        height = 800,
+        res = 150
+      )
+      
+      histo_couleurs_pop(list(
+        tmp_pop1 = tmp_pop1,
+        tmp_pop2 = tmp_pop2,
+        n_pop_1 = n_pop_1,
+        n_pop_2 = n_pop_2
+      ))
+      dev.off()
+      
+    }
   }
   # On affiche les graphiques respectifs
   affichage_plot_1(data_evo_1,1)
   affichage_plot_1(data_evo_2,2)
   affichage_plot_2(data_evo_1, data_evo_2,n_pop_1, n_pop_2)
-  
+  if (videos) {
+    system("ffmpeg -y -framerate 10 -start_number 1 -i Images/generation_%03d.png -c:v libx264 -pix_fmt yuv420p evolution.mp4")
+  }
   return(
     list(
       tmp_pop1 = tmp_pop1,
@@ -97,16 +117,16 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive){
   )
 }
 # ===============SEEEEEEEEEEEEEDD=====================#
-#seed différente
+# Seed différente
 set.seed(as.integer((as.numeric(Sys.time()) %% 1000) * 1e6) %% 14092004)
-#même seed
+# Même Seed
 #set.seed(as.integer("10062002"))
 # ===============SEEEEEEEEEEEEEDD=====================#
 
 
-# N_gen, selection, migration, mutation, dérive
-resultats <-main(100,TRUE,TRUE,TRUE,TRUE)
-
+# N_gen, selection, migration, mutation, dérive video 
+resultats <-main(100,TRUE,TRUE,TRUE,TRUE,FALSE)
+histo_couleurs_pop(resultats)
 pop1 <- resultats$tmp_pop1
 pop2 <- resultats$tmp_pop2
 
