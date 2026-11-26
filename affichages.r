@@ -163,7 +163,7 @@ histo_couleurs_pop <- function(resultats) {
     main = "Répartition des génotypes",
     xlab = "Génotypes",
     ylab = "Effectifs",
-    ylim = c(0, max(donnees) * 1.2)
+    ylim = c(0, resultats$n_pop_1)
   )
   
   # Grille en arrière-plan

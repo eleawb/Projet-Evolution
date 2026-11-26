@@ -8,7 +8,7 @@ prob_muta_a_vers_A <- 0.005
 #============================================#
 #==============POPULATION 1==================#
 # effectif pop1
-n_pop_1 <- 1000
+n_pop_1 <- 100
 
 # Fréquences alléliques de la pop1
 fq_1_A <- 0.4
@@ -24,7 +24,7 @@ vect_fitness1 <-c(fitness_Rouge1,fitness_Violet1,fitness_Bleu1)
 #============================================#
 #==============POPULATION 2==================#
 # effectif pop2
-n_pop_2 <- 1005
+n_pop_2 <- 100
 
 # Fréquences alléliques de la pop2
 fq_2_A <- 0.4
