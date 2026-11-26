@@ -23,15 +23,15 @@ vect_fitness1 <-c(fitness_Rouge1,fitness_Violet1,fitness_Bleu1)
 
 #============================================#
 #==============POPULATION 2==================#
-# effectif pop1
+# effectif pop2
 n_pop_2 <- 1005
 
-# Fréquences alléliques de la pop1
+# Fréquences alléliques de la pop2
 fq_2_A <- 0.4
 fq_2_a <- 0.6
 pop2 <- c(fq_2_A,fq_2_a)
 
-# Fitness des couleurs de peau de la pop1
+# Fitness des couleurs de peau de la pop2
 fitness_Rouge2 <- 0.5
 fitness_Violet2 <- 0.9
 fitness_Bleu2 <- 0.9

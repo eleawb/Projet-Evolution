@@ -29,7 +29,7 @@ affichage_plot_1 <- function(df,nb_pop){
        type = "l",
        col="red",
        ylim =c(0,1),
-       main= paste("Évolution de la fréquences alléliques de A\n en fonction des générations\n pour la population",nb_pop),
+       main= paste("Évolution de la fréquence allélique de A\n en fonction des générations\n pour la population",nb_pop),
        xlab="Générations",
        ylab="Fréquences")
   grid()
@@ -98,7 +98,7 @@ affichage_plot_2 <- function(data_evo_1, data_evo_2,n_final_1, n_final_2) {
     scale_y_continuous(limits = c(0, 1)) +
     
     labs(
-      title = "Évolution de la fréquence allélique de l'alléle A",
+      title = "Évolution de la fréquence allélique de l'allèle A",
       subtitle = "Comparaison des deux populations",
       x = "Générations",
       y = "Fréquence de l'allèle A",
