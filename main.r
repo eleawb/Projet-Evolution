@@ -96,8 +96,15 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive){
     )
   )
 }
+# ===============SEEEEEEEEEEEEEDD=====================#
+# Seed différente
+set.seed(as.integer((as.numeric(Sys.time()) %% 1000) * 1e6) %% 46485)
+# Même Seed
+#set.seed(as.integer("10062002"))
+# ===============SEEEEEEEEEEEEEDD=====================#
 
-# N_gen selection migration mutation dérive
+
+# N_gen, selection, migration, mutation, dérive
 resultats <-main(100,TRUE,TRUE,TRUE,TRUE)
 
 pop1 <- resultats$tmp_pop1
