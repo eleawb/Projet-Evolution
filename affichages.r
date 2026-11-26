@@ -42,7 +42,7 @@ affichage_plot_1 <- function(df,nb_pop){
 }
 
 
-affichage_plot_2 <- function(data_evo_1, data_evo_2,n_final_1, n_final_2) {
+affichage_plot_2 <- function(data_evo_1, data_evo_2, n_final_1, n_final_2) {
   
   # Construction du dataframe
   df <- rbind(
@@ -57,6 +57,8 @@ affichage_plot_2 <- function(data_evo_1, data_evo_2,n_final_1, n_final_2) {
       Population = "Population 2"
     )
   )
+  
+  # Paramètres de simulation
   parametres <- paste0(
     "PARAMÈTRES DE SIMULATION\n",
     "────────────────────────────────────────────────────\n",
@@ -77,8 +79,9 @@ affichage_plot_2 <- function(data_evo_1, data_evo_2,n_final_1, n_final_2) {
     " | 2 → 1 = ", prob_migra_2_vers_1, "\n",
     
     "Mutation : A → a = ", prob_muta_A_vers_a,
-     " | a → A = ", prob_muta_a_vers_A, "\n"
+    " | a → A = ", prob_muta_a_vers_A, "\n"
   )
+  
   # Création du graphique
   p <- ggplot(df, aes(
     x = Generation,
@@ -95,13 +98,21 @@ affichage_plot_2 <- function(data_evo_1, data_evo_2,n_final_1, n_final_2) {
       )
     ) +
     
-    scale_y_continuous(limits = c(0, 1)) +
+    # Axe Y en pourcentage
+    scale_y_continuous(
+      labels = scales::label_percent()
+    ) +
+    
+    # Axe X en années
+    scale_x_continuous(
+      labels = function(x) 1900 + x,
+      breaks = seq(0, max(df$Generation), by = 10)
+    ) +
     
     labs(
       title = "Évolution du prénom Louise",
-      subtitle = "Comparaison des deux populations",
       x = "Année",
-      y = "Fréquence de l'allèle A",
+      y = "Popularité du prénom Louise",
       color = "Population",
       caption = parametres
     ) +
