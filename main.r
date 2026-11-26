@@ -15,6 +15,9 @@ source("affichages.r")
 
 # Function globale responsable de la simulation
 main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive,videos){
+  if (videos) {
+    dir.create("Images", showWarnings = FALSE)
+  }
   # On affiche les premières générations des pop qui viennet de config.R
   affichage_cons_1(pop1,n_pop_1,1,1)
   tmp_pop1 <- pop1
@@ -125,7 +128,7 @@ set.seed(as.integer((as.numeric(Sys.time()) %% 1000) * 1e6) %% 14092004)
 
 
 # N_gen, selection, migration, mutation, dérive video 
-resultats <-main(100,TRUE,TRUE,TRUE,TRUE,FALSE)
+resultats <-main(100,TRUE,TRUE,TRUE,TRUE,TRUE)
 histo_couleurs_pop(resultats)
 pop1 <- resultats$tmp_pop1
 pop2 <- resultats$tmp_pop2

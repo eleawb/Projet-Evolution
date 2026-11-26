@@ -16,9 +16,9 @@ fq_1_a <- 0.6
 pop1 <- c(fq_1_A,fq_1_a)
 
 # Fitness des couleurs de peau de la pop1
-fitness_Rouge1 <- 0.6
+fitness_Rouge1 <- 0.9
 fitness_Violet1 <- 0.8
-fitness_Bleu1 <- 0.6
+fitness_Bleu1 <- 0.7
 vect_fitness1 <-c(fitness_Rouge1,fitness_Violet1,fitness_Bleu1)
 
 #============================================#
