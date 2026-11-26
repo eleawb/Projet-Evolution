@@ -98,9 +98,9 @@ affichage_plot_2 <- function(data_evo_1, data_evo_2,n_final_1, n_final_2) {
     scale_y_continuous(limits = c(0, 1)) +
     
     labs(
-      title = "Évolution de la fréquence allélique de l'allèle A",
+      title = "Évolution du prénom Louise",
       subtitle = "Comparaison des deux populations",
-      x = "Générations",
+      x = "Année",
       y = "Fréquence de l'allèle A",
       color = "Population",
       caption = parametres

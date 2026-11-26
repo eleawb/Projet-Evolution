@@ -141,3 +141,24 @@ derive <- function(pop,n_pop){
   pop <- (1/(2*n_pop))*c(nb_A,nb_a)
   return(pop)
 }
+
+fitness_louise <- function(annee) {
+  
+  if (annee < 1925) {
+    return(c(0.96, 0.98, 1))
+  }
+  
+  if (annee < 1965) {
+    return(c(0.84, 0.92, 1))
+  }
+  
+  if (annee < 1980) {
+    return(c(1, 1, 1))
+  }
+  
+  if (annee < 2014) {
+    return(c(1, 0.99, 0.86))
+  }
+  
+  return(c(0.93, 0.965, 1))
+}

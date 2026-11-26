@@ -47,7 +47,10 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive,videos){
     # On stock la gen x
     old_pop1 <- tmp_pop1
     old_pop2 <- tmp_pop2
+    annee <- 1900 + x
     
+    vect_fitness1 <- fitness_louise(annee)
+    vect_fitness2 <- fitness_louise(annee)
     # Selection naturelle 
     if(b_selection){
       tmp_pop1 <- reproduction(old_pop1,vect_fitness1,n_pop_1)
@@ -128,7 +131,7 @@ set.seed(as.integer((as.numeric(Sys.time()) %% 1000) * 1e6) %% 14092004)
 
 
 # N_gen, selection, migration, mutation, dérive video 
-resultats <-main(100,TRUE,TRUE,TRUE,TRUE,TRUE)
+resultats <-main(120,TRUE,FALSE,FALSE,FALSE,FALSE)
 histo_couleurs_pop(resultats)
 pop1 <- resultats$tmp_pop1
 pop2 <- resultats$tmp_pop2
