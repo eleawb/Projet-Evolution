@@ -98,7 +98,7 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive){
 }
 # ===============SEEEEEEEEEEEEEDD=====================#
 # Seed différente
-set.seed(as.integer((as.numeric(Sys.time()) %% 1000) * 1e6) %% 46485)
+set.seed(as.integer((as.numeric(Sys.time()) %% 1000) * 1e6) %% 14092004)
 # Même Seed
 #set.seed(as.integer("10062002"))
 # ===============SEEEEEEEEEEEEEDD=====================#
