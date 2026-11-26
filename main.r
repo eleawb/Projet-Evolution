@@ -1,4 +1,4 @@
-# On nettoie l'enviroment (le global, la console et les graphiques)
+# On nettoie l'environnement (le global, la console et les graphiques)
 rm(list = ls())
 cat("\014")
 graphics.off()
@@ -13,17 +13,17 @@ source("config.r")
 source("fonctions.r")
 source("affichages.r")
 
-# Function globale responsable de la simulation
+#fonction globale responsable de la simulation
 main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive){
-  # On affiche les premières générations des pop qui viennet de config.R
+  #on affiche les premières générations des pops qui viennent de config.r
   affichage_cons_1(pop1,n_pop_1,1,1)
   tmp_pop1 <- pop1
   affichage_cons_1(pop2,n_pop_2,2,1)
   tmp_pop2 <- pop2
   
   
-  # Ici on evite un dataframe et rbind car c lent et on met une matrice qu'on convertira pour graphique
-  # On crée deux matrix pour les deux pop et on remplit la première ligne par nos deux pop
+  #ici on évite un dataframe et rbind car c lent et on met une matrice qu'on convertira pour graphique
+  # On crée 2 matrix pour les deux pops et on remplit la première ligne par nos deux pops
   data_evo_1 <- matrix(
     0,
     nrow = nb_gen_sim + 1,
@@ -41,7 +41,7 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive){
   data_evo_2[1,] <- pop2
   
   for(x in 1:nb_gen_sim){
-    # On stock la gen x
+    # On stocke la gen x
     old_pop1 <- tmp_pop1
     old_pop2 <- tmp_pop2
     
@@ -73,11 +73,11 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive){
       tmp_pop1 <- derive(tmp_pop1,n_pop_1)
       tmp_pop2 <- derive(tmp_pop2,n_pop_2)
     }
-    #On stock les résultats dans les matrices respectives
+    #On stocke les résultats dans les matrices respectives
     data_evo_1[x+1,] <- tmp_pop1
     data_evo_2[x+1,] <- tmp_pop2
     
-    # Et on affiche dans la console
+    #et on affiche dans la console
     affichage_cons_1(tmp_pop1, n_pop_1, 1,x+1)
     affichage_cons_1(tmp_pop2, n_pop_2, 2,x+1)
     
@@ -97,9 +97,9 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive){
   )
 }
 # ===============SEEEEEEEEEEEEEDD=====================#
-# Seed différente
+#seed différente
 set.seed(as.integer((as.numeric(Sys.time()) %% 1000) * 1e6) %% 14092004)
-# Même Seed
+#même seed
 #set.seed(as.integer("10062002"))
 # ===============SEEEEEEEEEEEEEDD=====================#
 
