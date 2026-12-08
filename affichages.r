@@ -131,7 +131,20 @@ affichage_plot_2 <- function(data_evo_1, data_evo_2,n_final_1, n_final_2) {
       legend.position = "bottom",
       panel.grid.minor = element_blank()
     )
-  
+    # 
+    # geom_vline(
+    # xintercept = 100,
+    # color = "red",
+    # linetype = "dashed",
+    # linewidth = 1
+    # ) +
+    # geom_vline(
+    #   xintercept = 50,
+    #   color = "green",
+    #   linetype = "dashed",
+    #   linewidth = 1
+    # )
+    
   print(p)
 }
 
@@ -215,7 +228,7 @@ histo_couleurs_pop <- function(resultats) {
   
   # Hauteur de référence
   hauteur <- max(resultats$n_pop_1, resultats$n_pop_2)
-  hauteur <- 150
+  #hauteur <- 150
   
   # Initialisation du graphique
   bp <- barplot(
@@ -227,7 +240,7 @@ histo_couleurs_pop <- function(resultats) {
     main = "Répartition des génotypes de nos Zinzins",
     xlab = "Génotypes",
     ylab = "Effectifs",
-    ylim = c(0, hauteur * 1.4)
+    ylim = c(0, hauteur * 1.2)
   )
   
   # Grille en arrière-plan

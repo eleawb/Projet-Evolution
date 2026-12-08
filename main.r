@@ -45,6 +45,11 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive,videos){
   data_evo_2[1,] <- pop2
   
   for(x in 1:nb_gen_sim){
+    #  if (x == 51) {
+    #    prob_migra_1_vers_2 <<- 0.20
+    #    prob_migra_2_vers_1 <<- 0.20
+    # }
+    
     # On stock la gen x
     old_pop1 <- tmp_pop1
     old_pop2 <- tmp_pop2
@@ -71,6 +76,9 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive,videos){
     if(b_mutation){
       tmp_pop1 <- mutation(tmp_pop1,n_pop_1)
       tmp_pop2 <- mutation(tmp_pop2,n_pop_2)
+      # if(x == 100){
+      #    prob_muta_a_vers_A <<- 0.15
+      # }
     }
     
     if(b_derive){
@@ -107,6 +115,7 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive,videos){
   # On affiche les graphiques respectifs
   affichage_plot_1(data_evo_1,1)
   affichage_plot_1(data_evo_2,2)
+  
   affichage_plot_2(data_evo_1, data_evo_2,n_pop_1, n_pop_2)
   if (videos) {
     system("ffmpeg -y -framerate 10 -start_number 1 -i Images/generation_%03d.png -c:v libx264 -pix_fmt yuv420p evolution.mp4")
@@ -129,7 +138,7 @@ set.seed(as.integer("10062002"))
 
 
 # N_gen, selection, migration, mutation, dérive video 
-resultats <-main(100,TRUE,TRUE,TRUE,TRUE,FALSE)
+resultats <-main(300,FALSE,FALSE,FALSE,TRUE,FALSE)
 histo_couleurs_pop(resultats)
 pop1 <- resultats$tmp_pop1
 pop2 <- resultats$tmp_pop2
