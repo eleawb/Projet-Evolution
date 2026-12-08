@@ -7,6 +7,7 @@ graphics.off()
 library(crayon)
 library(ggplot2)
 library(tidyr)
+library(png)
 
 
 source("config.r")
@@ -121,14 +122,14 @@ main <- function(nb_gen_sim,b_selection,b_migration,b_mutation,b_derive,videos){
 }
 # ===============SEEEEEEEEEEEEEDD=====================#
 # Seed différente
-set.seed(as.integer((as.numeric(Sys.time()) %% 1000) * 1e6) %% 14092004)
+#set.seed(as.integer((as.numeric(Sys.time()) %% 1000) * 1e6) %% 14092004)
 # Même Seed
-#set.seed(as.integer("10062002"))
+set.seed(as.integer("10062002"))
 # ===============SEEEEEEEEEEEEEDD=====================#
 
 
 # N_gen, selection, migration, mutation, dérive video 
-resultats <-main(100,TRUE,TRUE,TRUE,TRUE,TRUE)
+resultats <-main(100,TRUE,TRUE,TRUE,TRUE,FALSE)
 histo_couleurs_pop(resultats)
 pop1 <- resultats$tmp_pop1
 pop2 <- resultats$tmp_pop2
